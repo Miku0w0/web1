@@ -1,0 +1,707 @@
+/* 清楚默认格式 */
+* {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+
+/* 清除浮动 */
+.clear {
+    clear: both;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+/* 头部导航栏 */
+header {
+    height: 90px;
+    background-color: rgb(13,42,74);
+    border-bottom: 1px solid rgb(13,42,74);
+    position: sticky;
+    /* 滚动吸顶（可选） */
+    top: 0;
+    z-index: 999;
+}
+
+.heard {
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* 左侧 Logo 与 导航组合 */
+.heard_left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logo img {
+    height: 80px;
+    /* 稍微缩小一点更精致 */
+    width: auto;
+    display: block;
+    margin-right: 20px;
+    
+    transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1);
+    /* 悬停时稍微放大，更有动感 */
+}
+
+.heard_right {
+    float: right;
+    line-height: 110px;
+    margin-left: 350px;
+    transform: translateY(10px);
+}
+
+.heard_right a {
+    font-weight: bolder;
+    color: #e9a85a;
+    text-decoration: none;
+}
+
+.heard_right a:hover {
+    text-decoration: underline;
+    color: #f5c47a;
+}
+
+
+.heard_right input {
+    width: 160px;
+    height: 40px;
+    background: #F5F5F5;
+    border: 0px;
+    border-radius: 20px;
+    padding: 0px 10px;
+    margin-right: 10px;
+}
+
+.heard_right input::placeholder {
+    color: #999E9C;
+}
+
+/* 导航栏 */
+nav {
+    float: left;
+    height: 100%;
+}
+
+
+nav ul>li {
+    float: left;
+    height: 110px;
+    line-height: 110px;
+    margin-right: 35px;
+    
+}
+
+/* 基础链接样式 */
+nav ul>li>a {
+    text-decoration: none;
+    color: #e9a85a;
+    font-weight: bolder;
+    position: relative;
+    /* 必须：作为动画线条的定位基准 */
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+/* 隐藏的初始线条（现代感的核心：伪元素） */
+nav ul>li>a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    /* 线条距离文字底部的距离 */
+    left: 50%;
+    /* 线条从中心开始 */
+    width: 0;
+    /* 初始宽度为 0 */
+    height: 2px;
+    /* 线条厚度 */
+    background-color: #FF3030;
+    /* 线条颜色 */
+    transition: all 0.3s ease-in-out;
+    /* 动画过渡效果 */
+    transform: translateX(-50%);
+    /* 配合 left:50% 实现中心展开 */
+}
+
+/* 悬停时的联动效果 */
+nav ul>li>a:hover {
+    color: #f5c47a;
+    /* 文字变色 */
+}
+
+nav ul>li>a:hover::after {
+    width: 100%;
+    /* 悬停时宽度撑满，产生向两侧划开的效果 */
+}
+
+/* =============== 第二菜单 =============== */
+.drop-down-menu {
+    position: relative;
+    display: inline-block;
+    height: 100%;
+}
+
+.drop-down-menu>a {
+    color: #e9a85a !important;
+    text-decoration: none;
+    font-weight: bolder;
+    position: relative;
+        text-decoration: none;
+        padding: 10px 0;
+        transition: color 0.3s ease;
+}
+
+.drop-down-menu:hover>a {
+    color: #f5c47a !important;
+    text-decoration: none;
+}
+.drop-down-menu:hover>a::after {
+    width: 100%;
+}
+
+/* 修改你原本的 .drop-box 样式 */
+.drop-box {
+    display: block;
+    /* 取消 display:none，改用透明度控制 */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    /* 初始位置向下偏一点 */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    /* 使用贝塞尔曲线让动效更丝滑 */
+
+    position: absolute;
+    top: 90px;
+    left: 0;
+    background-color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    /* 更柔和的投影 */
+    width: 140px;
+    z-index: 1000;
+    border-top: 3px solid #ff3030;
+    border-radius: 0 0 8px 8px;
+    /* 增加底部圆角 */
+}
+
+/* 悬停时显示 */
+.drop-down-menu:hover .drop-box {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    /* 回到原位，产生“滑入”感 */
+}
+
+.drop-box a:hover {
+    background-color: #FFF5F5;
+    /* 极浅的红色背景 */
+    color: #FF3030 !important;
+    /* 文字变成品牌红 */
+    padding-left: 30px;
+    /* 悬浮时文字轻轻向右位移，增加动感 */
+}
+
+.drop-box a {
+display: block;
+    color: #555 !important; /* 默认深灰色 */
+    text-decoration: none;
+    padding: 15px 25px; /* 增加点击区域 */
+    line-height: 1;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease; /* 颜色切换动画 */
+    border-bottom: 1px solid #f9f9f9; /* 细微的分隔线 */
+}
+
+.drop-down-menu>a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    /* 线条距离文字底部距离 */
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #FF3030;
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+}
+
+.drop-down-menu:hover .drop-box {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0); /* 悬浮时回到原位，产生向上滑入的错觉 */
+}
+
+/* banner 栏目 */
+#banner {
+    position: relative;
+    height: min(66.67vw, 900px);
+    min-height: 540px;
+    margin: 0 auto;
+    background-color: #8b6a52;
+    width: 100%;
+    overflow: hidden;
+    /* 设置最小宽度为 1100px */
+}
+
+/* 轮播图样式 */
+.carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    width: 33.333%;
+    height: 100%;
+    background-size: 100% 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+/* 左右箭头按钮 */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #333;
+}
+
+.carousel-prev {
+    left: 20px;
+}
+
+.carousel-next {
+    right: 20px;
+}
+
+.little_box {
+    position: relative;
+    width: min(1400px, calc(100% - 40px));
+    height: 100%;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.banner_text {
+    width: 700px;
+    height: 230px;
+    color: #3a3939;
+    float: left;
+    margin-left: 130px;
+    margin-top: 145px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(2px);
+     /* 半透明白色背景 */
+    padding: 20px;
+    border-radius: 10px;
+    color: #000;
+    /* 黑色字体 */
+    display: inline-block;
+}
+
+.banner_text p {
+    line-height: 30px;
+    margin-top: 30px;
+}
+
+.index_more {
+    width: 126px;
+    height: 40px;
+
+}
+
+.index_more a {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    letter-spacing: 2px;
+    /* 稍微缩减字间距，更有力量感 */
+    background: #8c1b1b;
+    /* 深红色背景 */
+    color: #fff;
+    text-decoration: none;
+    line-height: 40px;
+    border-radius: 20px;
+    /* 改为胶囊形状，更柔和现代 */
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+
+    /* 动感核心：开启过渡动画 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(140, 27, 27, 0.3);
+    /* 初始发光阴影 */
+    position: relative;
+    overflow: hidden;
+}
+
+/* 悬停时的动效组合 */
+.index_more a:hover {
+    transform: translateY(-3px);
+    /* 向上轻微浮起 */
+    box-shadow: 0 8px 25px rgba(140, 27, 27, 0.5);
+    /* 阴影加深，产生距离感 */
+    background: #a52a2a;
+    /* 悬停时颜色略微变亮 */
+    letter-spacing: 4px;
+    /* 字符间距拉开，产生"撑开"的张力 */
+}
+
+/* 增加一个点击时的反馈 */
+.index_more a:active {
+    transform: translateY(1px);
+    /* 点击时按下 */
+    box-shadow: 0 2px 10px rgba(140, 27, 27, 0.2);
+}
+
+.index-img {
+    position: absolute;
+    top: 90px;
+    right: -100px;
+        /* 固定距离右边 30 像素 */
+    width: 260px;
+    max-width: 30vw;
+    height: auto;
+    margin: 0;
+    z-index: 2;
+    cursor: pointer;
+    overflow: visible;
+    /* 必须改为 visible，否则阴影会被切断 */
+
+    transition: all 0.4s ease;
+    /* 为下面的悬停动效做铺垫 */
+    /* 1. 修改为米白色背景 */
+        background: #FDF5E6;
+        /* OldLace 米色，或者用 #FAF9F6 */
+    
+        /* 2. 优化边框：稍微深一点点的米色边框，增加实物感 */
+        border: 1px solid #E5DBCF;
+    
+        /* 3. 增加内填充 */
+        padding: 12px;
+    
+        /* 4. 优化阴影：使用带一点棕红色的深影，让它和背景的暗部更和谐 */
+        box-shadow: 12px 12px 25px rgba(74, 44, 28, 0.2);
+    
+        border-radius: 8px;
+        transform: rotate(2deg);
+        transition: all 0.4s ease;
+
+        mix-blend-mode: normal;
+}
+
+.index-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+        /* 让里面的九宫格小图也有轻微圆角 */
+}
+
+/* 遮罩层样式 */
+.index-img .img-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 将遮罩层也加上圆角 */
+    border-radius: 12px;
+    /* 建议把rgba的0.2调浅到0.1，或者去掉，因为现在有阴影了 */
+    background: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+}
+
+/* === 2. 交互优化点 (可选) === */
+.index-img:hover {
+    transform: rotate(0deg) scale(1.05);
+    /* 悬停时角度回正，并稍微放大 */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    /* 阴影变深，感觉离背景更远了 */
+}
+
+/* 底部版权信息 */
+footer {
+    position: relative;
+    background-color: #000;
+    padding: 60px 0px;
+}
+
+#footer {
+    width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    color: #878787;
+    font-size: 14px;
+}
+
+.footer_left {
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+    width: 100px;
+}
+
+.footer_right {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 100px;
+}
+
+/* <!-- 第二导航栏 --> */
+
+#nav2 {
+    width: 100%;
+    line-height: 45px;
+    background-color: #8C1B1B;
+}
+
+.nav2_box {
+    width: 1200px;
+    margin: 0 auto;
+    color: #fff;
+}
+
+.nav2_box a {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+
+/* 背景依赖 */
+#banner2 {
+    width: 100%;
+    height: 140px;
+    background-color: #000;
+}
+
+.banner2 {
+    width: 100%;
+    height: 140px;
+    background: url(../images/banner2.png) no-repeat;
+    background-size: cover;
+    background-position: center;
+    justify-content: center; /* 垂直居中 */
+    align-items: center; /* 水平居中 */
+    text-align: center;
+    color: #fff;
+}
+
+
+.banner2 h3 {
+    padding-left: 0px;
+    line-height: 80px;
+    color: #F5F5DC;
+    font-size: 30px;
+}
+
+.banner2 p {
+    padding-left: 20px;
+    color: #000;
+    /* 修改为纯白色提高对比度 */
+    font-size: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    /* 添加文字阴影增强可读性 */
+}
+
+#main_box {
+    width: 1100px;
+    margin: 0 auto;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+#main_box h3 {
+    font-size: 30px;
+    border-bottom: 1px solid #EEEEEE;
+    padding: 10px 0px;
+    margin-bottom: 30px;
+}
+
+#main_box h3 span {
+    color: #878787;
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+.main_txt {
+    padding: 20px;
+}
+
+.main_txt {
+    padding: 20px;
+}
+
+.main_txt p {
+    text-indent: 2rem;
+    line-height: 2em;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.article-image-slot {
+    margin: 10px 0 28px;
+    text-align: center;
+}
+
+.article-image {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    max-height: 430px;
+    margin: 0 auto;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #e5d6c4;
+    background: #f8f2ea;
+}
+
+@media (max-width: 900px) {
+    .article-image {
+        max-height: 320px;
+    }
+}
+
+
+
+/* 纹样展厅展开的网页文字排版依赖 */
+#Yao_Embroidery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+#Yao_Embroidery img {
+    width: 100%;
+}
+
+.Yao_Embroidery_box {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    top: 40px;
+}
+
+.Yao_Embroidery_box p {
+    width: 1000px;
+    margin: 0 auto;
+}
+
+.Yao_Embroidery_box h3 {
+    font-size: 40px;
+    line-height: 100px;
+}
+
+#Yao_Embroidery img {
+    width: 100%;
+    animation: zoom 5s infinite;
+    /* 5秒的动画，无限循环 */
+}
+
+.main_box2 ul {
+    width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+.main_box2 ul li {
+    width: 266px;
+    display: inline-block;
+    margin: 0px 15px;
+    margin-bottom: 30px;
+}
+
+.main_box2 ul li {
+    cursor: pointer;
+}
+
+.main_box2 ul li p {
+    text-align: left;
+}
+
+.main_box2 ul li p:nth-child(2) {
+    font-size: 20px;
+    margin: 10px 0px;
+}
+
+.main_box2 ul li p:nth-child(3) {
+    font-size: 14px;
+    color: #878787;
+    margin-bottom: 10px;
+}
+
+.main_box2 ul li p:nth-child(4) {
+    color: #FDCE4C;
+}
+
+.list_img {
+    position: relative;
+    width: 100%;
+}
+
+.list_img img {
+    width: 100%;
+    height: 180px;
+}
+
+.list_img span {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #9c3925;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+
